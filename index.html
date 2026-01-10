@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arpita Jaiswal | AI & Automation</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            /* The Previous Palette */
+            --bg-dark: #0f172a;
+            --bg-card: #1e293b;
+            --accent: #ff6d5a; /* n8n orange */
+            --accent-glow: rgba(255, 109, 90, 0.4);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --font-main: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- Cool Feature: Glass Navbar --- */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 10%;
+            background-color: rgba(15, 23, 42, 0.8); /* Semi-transparent */
+            backdrop-filter: blur(10px); /* Glass blur effect */
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .logo { font-size: 1.5rem; font-weight: 700; letter-spacing: 1px; }
+        .logo span { color: var(--accent); }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            margin-left: 30px;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+        
+        .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+        
+        /* Cool Feature: Nav Link Underline Animation */
+        .nav-links a::after {
+            content: ''; position: absolute; width: 0; height: 2px;
+            bottom: -5px; left: 0; background-color: var(--accent);
+            transition: width 0.3s ease-in-out;
+        }
+        .nav-links a:hover::after { width: 100%; }
+
+
+        .btn-primary {
+            background-color: var(--accent);
+            color: white;
+            padding: 10px 24px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px var(--accent-glow);
+            border: none;
+            cursor: pointer;
+            display: inline-block;
+        }
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 8px 25px var(--accent-glow); }
+        
+        /* Outline button style for Source Code */
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--accent);
+            color: var(--text-main);
+        }
+        .btn-outline:hover {
+            background-color: var(--accent);
+            color: white;
+        }
+
+        /* --- Hero Section with Animations --- */
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 60px 10% 100px;
+            min-height: 85vh;
+        }
+
+        .hero-text { flex: 1; padding-right: 50px; }
+        
+        /* Entrance Animations */
+        .fade-up { opacity: 0; transform: translateY(30px); animation: fadeInUp 0.8s forwards; }
+        .delay-1 { animation-delay: 0.2s; }
+        .delay-2 { animation-delay: 0.4s; }
+
+        .hero-text h3 { color: var(--accent); font-size: 1.2rem; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 2px; }
+        .hero-text h1 { font-size: 3.8rem; line-height: 1.1; margin-bottom: 25px; font-weight: 800; }
+        .hero-text p { color: var(--text-muted); font-size: 1.1rem; margin-bottom: 35px; max-width: 500px; }
+
+        /* The Image & Blob */
+        .hero-img { flex: 1; display: flex; justify-content: center; position: relative; }
+        .hero-img img {
+            width: 380px; height: 380px; object-fit: cover;
+            border-radius: 50%; /* Circle shape */
+            border: 3px solid rgba(255, 109, 90, 0.3);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+            z-index: 2;
+            transition: transform 0.5s;
+        }
+        .hero-img img:hover { transform: scale(1.02); }
+
+        .hero-blob {
+            position: absolute; width: 450px; height: 450px;
+            background: linear-gradient(45deg, var(--accent), #ff9f43);
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            z-index: 1; opacity: 0.25; filter: blur(40px);
+            animation: morph 10s ease-in-out infinite alternate;
+        }
+
+        /* --- Projects Section --- */
+        .projects-section { padding: 100px 10%; background: #131c2f; position: relative; }
+        .section-title { text-align: center; font-size: 2.5rem; margin-bottom: 70px; position: relative; }
+        .section-title span { color: var(--accent); }
+        
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 35px; }
+
+        .project-card {
+            background-color: var(--bg-card);
+            border-radius: 20px; padding: 35px;
+            cursor: pointer; transition: all 0.4s ease;
+            border: 1px solid rgba(255,255,255,0.05);
+            position: relative; overflow: hidden;
+        }
+        
+        /* Cool Feature: Card Hover Glow */
+        .project-card:hover {
+            transform: translateY(-12px);
+            border-color: var(--accent);
+            box-shadow: 0 20px 40px -10px rgba(0,0,0,0.5), 0 0 20px -5px var(--accent-glow) inset;
+        }
+
+        .icon-box {
+            width: 60px; height: 60px; background: rgba(255, 109, 90, 0.1);
+            color: var(--accent); border-radius: 15px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.8rem; margin-bottom: 25px;
+            transition: transform 0.3s;
+        }
+        .project-card:hover .icon-box { transform: scale(1.1) rotate(5deg); background: var(--accent); color: white; }
+
+        .project-card h3 { font-size: 1.5rem; margin-bottom: 15px; }
+        .project-card p { color: var(--text-muted); margin-bottom: 20px; }
+
+        .tech-stack { display: flex; flex-wrap: wrap; gap: 10px; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 20px; }
+        .tech-pill { font-size: 0.8rem; padding: 6px 14px; border-radius: 30px; background: rgba(255,255,255,0.03); color: var(--text-muted); border: 1px solid rgba(255,255,255,0.1); }
+
+        /* --- Modal --- */
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.85); z-index: 1000; backdrop-filter: blur(5px); justify-content: center; align-items: center; padding: 20px; }
+        .modal-content { background-color: var(--bg-card); padding: 50px; border-radius: 24px; max-width: 600px; width: 100%; position: relative; border: 1px solid var(--accent); box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5); animation: fadeInUp 0.4s ease-out; }
+        .close-btn { position: absolute; top: 20px; right: 25px; font-size: 2rem; cursor: pointer; color: var(--text-muted); transition: 0.3s; }
+        .close-btn:hover { color: var(--accent); transform: rotate(90deg); }
+        
+        /* Footer */
+        .footer { padding: 80px 10% 40px; text-align: center; background: var(--bg-dark); border-top: 1px solid rgba(255,255,255,0.05); }
+        .footer h2 { font-size: 2rem; margin-bottom: 20px; }
+        .social-links { margin-top: 30px; display: flex; justify-content: center; gap: 25px; }
+        .social-item { width: 50px; height: 50px; background: var(--bg-card); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--text-muted); font-size: 1.5rem; text-decoration: none; transition: all 0.3s; border: 1px solid rgba(255,255,255,0.05); }
+        .social-item:hover { background: var(--accent); color: white; transform: translateY(-5px); box-shadow: 0 10px 20px -10px var(--accent-glow); }
+
+        /* Animations & Mobile */
+        @keyframes fadeInUp { to { opacity: 1; transform: translateY(0); } }
+        @keyframes morph {
+            0% { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; transform: rotate(0deg); }
+            100% { border-radius: 70% 30% 30% 70% / 70% 70% 30% 30%; transform: rotate(180deg); }
+        }
+        @media (max-width: 968px) {
+            .hero { flex-direction: column-reverse; text-align: center; padding-top: 120px; }
+            .hero-text { padding-right: 0; margin-top: 60px; }
+            .hero-text h1 { font-size: 2.8rem; }
+            .hero-img img, .hero-blob { width: 300px; height: 300px; }
+            nav { padding: 20px 5%; }
+            .nav-links { display: none; } /* Hide Nav links on small screens for now */
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">Arpita<span>.</span></div>
+        <div class="nav-links">
+            <a href="index.html" class="active">Home</a>
+            <a href="skills.html">Skills</a>
+            <a href="#projects">Projects</a>
+        </div>
+        <a href="mailto:arpitajais0910@gmail.com" class="btn-primary">Contact</a>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-text">
+            <h3 class="fade-up">AI/ML Undergraduate</h3>
+            <h1 class="fade-up delay-1">Automating Workflows & <br>Building <span>AI Agents</span>.</h1>
+            <p class="fade-up delay-2">
+                Hi, I'm Arpita. I bridge the gap between backend systems and AI prototypes. currently focused on Python, Agentic AI, and creating efficiency through intelligent automation.
+            </p>
+            <div class="fade-up delay-2" style="display: flex; gap: 20px; align-items: center;">
+                <a href="#projects" class="btn-primary">See Projects</a>
+                <a href="https://github.com/Phantom-09822" target="_blank" style="color: var(--text-muted); font-size: 1.5rem; transition: 0.3s hover:text-accent;"><i class="fa-brands fa-github"></i></a>
+                <a href="https://linkedin.com/in/n/arpita-jaiswal-260a24621/" target="_blank" style="color: var(--text-muted); font-size: 1.5rem;"><i class="fa-brands fa-linkedin"></i></a>
+            </div>
+        </div>
+        <div class="hero-img fade-up delay-1">
+            <div class="hero-blob"></div>
+            <img src="arpita.jpg" alt="Arpita Persona">
+        </div>
+    </section>
+
+    <section class="projects-section" id="projects">
+        <h2 class="section-title fade-up">Selected <span>Work</span></h2>
+        
+        <div class="grid fade-up delay-1">
+            <div class="project-card" onclick="openModal('mastermind')">
+                <div class="icon-box"><i class="fa-solid fa-gamepad"></i></div>
+                <h3>Mastermind Game</h3>
+                <p>Full-stack web game with complex logic.</p>
+                <div class="tech-stack">
+                    <span class="tech-pill">Python</span><span class="tech-pill">Flask</span><span class="tech-pill">Render</span>
+                </div>
+            </div>
+
+            <div class="project-card" onclick="openModal('spam')">
+                <div class="icon-box"><i class="fa-solid fa-shield-halved"></i></div>
+                <h3>Spam Detection</h3>
+                <p>ML classifier using NLP pipelines.</p>
+                 <div class="tech-stack">
+                    <span class="tech-pill">Scikit-learn</span><span class="tech-pill">NLP</span><span class="tech-pill">Pandas</span>
+                </div>
+            </div>
+
+            <div class="project-card" onclick="openModal('docs')">
+                <div class="icon-box"><i class="fa-solid fa-file-lines"></i></div>
+                <h3>Doc Automation</h3>
+                <p>CLI suite for PDF and file ops.</p>
+                 <div class="tech-stack">
+                    <span class="tech-pill">Python Scripting</span><span class="tech-pill">File I/O</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <h2>Let's Build Something.</h2>
+        <p style="color: var(--text-muted);">Open for AI/ML Internships & Collaboration.</p>
+        <div class="social-links">
+            <a href="mailto:arpitajais0910@gmail.com" class="social-item"><i class="fa-solid fa-envelope"></i></a>
+            <a href="https://linkedin.com/in/n/arpita-jaiswal-260a24621/" target="_blank" class="social-item"><i class="fa-brands fa-linkedin"></i></a>
+            <a href="https://github.com/Phantom-09822" target="_blank" class="social-item"><i class="fa-brands fa-github"></i></a>
+        </div>
+    </footer>
+
+    <div id="projectModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <div style="text-align: center; margin-bottom: 30px;">
+                 <div class="icon-box" id="modalIcon" style="margin: 0 auto 20px; background: var(--accent); color: white;"><i class="fa-solid fa-gamepad"></i></div>
+                 <h2 id="modalTitle" style="font-size: 2rem;">Project Title</h2>
+            </div>
+            <p id="modalDesc" style="color: var(--text-muted); margin-bottom: 40px; font-size: 1.1rem; line-height: 1.8;">Description.</p>
+            
+            <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+                <a id="modalPlayBtn" href="#" target="_blank" class="btn-primary" style="flex: 1; text-align: center; display: none;">
+                    Play Live <i class="fa-solid fa-play" style="margin-left: 5px;"></i>
+                </a>
+                
+                <a id="modalSourceBtn" href="#" target="_blank" class="btn-primary btn-outline" style="flex: 1; text-align: center;">
+                    Source Code <i class="fa-brands fa-github" style="margin-left: 10px;"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const modal = document.getElementById("projectModal");
+        const title = document.getElementById("modalTitle");
+        const desc = document.getElementById("modalDesc");
+        const icon = document.getElementById("modalIcon");
+        const playBtn = document.getElementById("modalPlayBtn");
+        const sourceBtn = document.getElementById("modalSourceBtn");
+
+        const projectData = {
+            'mastermind': {
+                title: "Mastermind Game",
+                icon: '<i class="fa-solid fa-gamepad"></i>',
+                description: "A logic-based web game utilizing Flask for backend state management and WebSockets for real-time play. I architected the API routing and deployed the full-stack app on Render.",
+                playLink: "https://mastermind-web.onrender.com",
+                sourceLink: "https://github.com/Phantom-09822/mastermind-web"
+            },
+            'spam': {
+                title: "Spam Detection System",
+                icon: '<i class="fa-solid fa-shield-halved"></i>',
+                description: "Built a supervised machine learning model to classify emails as 'Spam' or 'Ham'. Implemented an NLP pipeline involving TF-IDF text vectorization, stop-word removal, and tokenization, achieving high accuracy.",
+                playLink: null,
+                sourceLink: "https://github.com/Phantom-09822"
+            },
+            'docs': {
+                title: "Document Automation Suite",
+                icon: '<i class="fa-solid fa-file-lines"></i>',
+                description: "Developed a suite of Python CLI tools to automate repetitive file tasks. Includes scripts for merging PDF documents, converting text files, and a file comparator for version control.",
+                playLink: null,
+                sourceLink: "https://github.com/Phantom-09822"
+            }
+        };
+
+        function openModal(projectId) {
+            const data = projectData[projectId];
+            title.innerText = data.title;
+            desc.innerText = data.description;
+            icon.innerHTML = data.icon;
+            
+            // LOGIC: If a Play Link exists (like for Mastermind), show the button. Otherwise hide it.
+            if (data.playLink) {
+                playBtn.style.display = "block";
+                playBtn.href = data.playLink;
+            } else {
+                playBtn.style.display = "none";
+            }
+
+            // Update Source Code Link
+            sourceBtn.href = data.sourceLink;
+            
+            modal.style.display = "flex";
+        }
+
+        function closeModal() { modal.style.display = "none"; }
+        window.onclick = function(event) { if (event.target == modal) { modal.style.display = "none"; } }
+    </script>
+
+</body>
+</html>
